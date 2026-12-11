@@ -10,7 +10,17 @@
     <link rel="stylesheet" href="css/style.css?v=3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    h1, h2 { font-family: "Playfair Display", Georgia, serif; }
+    button.toggle { font: inherit; }
+    .button:focus-visible, a:focus-visible { outline: 3px solid #fff8ec; outline-offset: 4px; }
+    .description { background: #172c24; border-radius: 12px; }
+    .external-link { width: auto; min-width: 6em; max-width: 100%; height: auto; min-height: 44px; padding: .35em .75em; white-space: normal; }
+    .footer { flex-direction: column; text-align: center; padding: .5em 1em; }
+    .footer p { margin: .35em 0; }
+    @media (prefers-reduced-motion: reduce) { .slidedown, .button, .external-link { transition: none; } }
+  </style>
 </head>
 
 <body class="main-text-color">
@@ -28,8 +38,8 @@
     </div>
     <!-- Replace the # inside of the href="#" with your links. -->
     <div class="links-container">
-      <div class="button toggle">Blog post</div>
-      <div class="slidedown">
+      <button type="button" class="button toggle" aria-expanded="false" aria-controls="blog-panel">Blog post</button>
+      <div class="slidedown" id="blog-panel" inert>
         <div class="description">
           <h2>The Hardest Part of Tennis Isn’t Hitting the Ball</h2>
           <p>A missed shot can linger long after the point ends. Drawing on my competitive tennis experience, I explore the pressure, isolation, and mental resets that make the sport about more than hitting the ball.</p>
@@ -37,21 +47,21 @@
         </div>
       </div>
 
-      <div class="button toggle">Video</div>
-      <div class="slidedown">
+      <button type="button" class="button toggle" aria-expanded="false" aria-controls="video-panel">Video</button>
+      <div class="slidedown" id="video-panel" inert>
         <div class="description">
-          <h2>Video project — coming soon</h2>
-          <p>A new story is taking shape. This ENGL 3844 video project is in development; check back for the finished video.</p>
-          <a href="https://www.youtube.com/" class="external-link" target="_blank" rel="noopener noreferrer">Visit YouTube — video coming soon</a>
+          <h2>3 Things I Wish I Knew Before Starting College</h2>
+          <p>Starting college comes with a learning curve. Drawing on my transfer to Virginia Tech, this short video draft shares three lessons: manage your time, get involved early, and ask for help.</p>
+          <a href="https://www.youtube.com/watch?v=z3bFQbx4TDQ" class="external-link" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
         </div>
       </div>
 
-      <div class="button toggle">Podcast</div>
-      <div class="slidedown">
+      <button type="button" class="button toggle" aria-expanded="false" aria-controls="podcast-panel">Podcast</button>
+      <div class="slidedown" id="podcast-panel" inert>
         <div class="description">
-          <h2>Podcast project — coming soon</h2>
-          <p>A conversation worth tuning in for. My group’s ENGL 3844 podcast is still in production, and the finished episode will be linked here soon.</p>
-          <a href="https://soundcloud.com/" class="external-link" target="_blank" rel="noopener noreferrer">Visit SoundCloud — episode coming soon</a>
+          <h2>Is the New VT Dining Plan Worth It?</h2>
+          <p>Virginia Tech changed its dining plans—but are students getting a better deal? Join Hokies at a First Glance as we compare the new plan with the old and ask what the changes mean for campus dining.</p>
+          <a href="https://soundcloud.com/hokies-at-first-glance/is-the-new-vt-dining-plan" class="external-link" target="_blank" rel="noopener noreferrer">Listen on SoundCloud</a>
         </div>
       </div>
     </div>
@@ -68,10 +78,31 @@
   </div>
   <div class="footer">
     <p>© Abhinav Maddi, 2026. Template by Andy Lautenschlager. Based on a design by <a
-        href="https://www.w3schools.com/howto/howto_website_create_linktree.asp" target="_blank">w3schools</a>.
+        href="https://www.w3schools.com/howto/howto_website_create_linktree.asp" target="_blank" rel="noopener noreferrer">w3schools</a>.
     </p>
+    <p>Photos: <a href="https://commons.wikimedia.org/wiki/File:Djokovic_2016.jpg">Novak Djokovic by Zlatko Babic</a> (cropped); <a href="https://commons.wikimedia.org/wiki/File:Autumn_forest_near_a_mountain_(Unsplash).jpg">mountain background by Nathan Anderson</a> (resized). Both <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</p>
   </div>
   <script type="text/javascript" src="js/slider.js"></script>
+  <script>
+    // Keep accessibility state in sync with the existing accordion behavior.
+    document.addEventListener("DOMContentLoaded", () => {
+      const toggles = document.querySelectorAll(".toggle");
+      const syncPanels = () => toggles.forEach(button => {
+        const open = button.classList.contains("highlight");
+        button.setAttribute("aria-expanded", String(open));
+        button.nextElementSibling.inert = !open;
+      });
+      toggles.forEach(button => button.addEventListener("click", syncPanels));
+      const resizeOpenPanel = () => toggles.forEach(button => {
+        if (button.classList.contains("highlight")) {
+          const panel = button.nextElementSibling;
+          panel.style.height = panel.scrollHeight + "px";
+        }
+      });
+      window.addEventListener("resize", resizeOpenPanel);
+      document.fonts.ready.then(resizeOpenPanel);
+    });
+  </script>
 </body>
 
 </html>
