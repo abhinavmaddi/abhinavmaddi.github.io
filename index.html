@@ -11,7 +11,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <style>
+    .social-icon { margin-inline-end: .45em; }
     h1, h2 { font-family: "Playfair Display", Georgia, serif; }
     button.toggle { font: inherit; }
     .button:focus-visible, a:focus-visible { outline: 3px solid #fff8ec; outline-offset: 4px; }
@@ -61,7 +63,7 @@
     </div>
     <!-- Replace the # inside of the href="#" with your links. -->
     <div class="links-container">
-      <button type="button" class="button toggle" aria-expanded="false" aria-controls="blog-panel">Blog post</button>
+      <button type="button" class="button toggle" aria-expanded="false" aria-controls="blog-panel"><i class="fa-brands fa-medium social-icon" aria-hidden="true"></i>Blog post</button>
       <div class="slidedown" id="blog-panel" inert>
         <div class="description">
           <h2>The Hardest Part of Tennis Isn’t Hitting the Ball</h2>
@@ -70,7 +72,7 @@
         </div>
       </div>
 
-      <button type="button" class="button toggle" aria-expanded="false" aria-controls="video-panel">Video</button>
+      <button type="button" class="button toggle" aria-expanded="false" aria-controls="video-panel"><i class="fa-brands fa-youtube social-icon" aria-hidden="true"></i>Video</button>
       <div class="slidedown" id="video-panel" inert>
         <div class="description">
           <h2>3 Things I Wish I Knew Before Starting College</h2>
@@ -80,7 +82,7 @@
         </div>
       </div>
 
-      <button type="button" class="button toggle" aria-expanded="false" aria-controls="podcast-panel">Podcast</button>
+      <button type="button" class="button toggle" aria-expanded="false" aria-controls="podcast-panel"><i class="fa-brands fa-soundcloud social-icon" aria-hidden="true"></i>Podcast</button>
       <div class="slidedown" id="podcast-panel" inert>
         <div class="description">
           <h2>Is the New VT Dining Plan Worth It?</h2>
@@ -97,7 +99,9 @@
     </div>
 
     <div class="links-container">
-      <a href="https://github.com/abhinavmaddi" class="button" target="_blank" rel="noopener noreferrer">My GitHub</a>
+      <a href="https://github.com/abhinavmaddi" class="button" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github social-icon" aria-hidden="true"></i>My GitHub</a>
+      <a href="https://www.youtube.com/channel/UCFzrdwNM8eIP3ryFflxrl5w" class="button" target="_blank" rel="noopener noreferrer" style="margin-top:12px"><i class="fa-brands fa-youtube social-icon" aria-hidden="true"></i>YouTube channel</a>
+      <a href="https://www.linkedin.com/in/abhinavmaddi/" class="button" target="_blank" rel="noopener noreferrer" style="margin-top:12px"><i class="fa-brands fa-linkedin social-icon" aria-hidden="true"></i>LinkedIn</a>
     </div>
 
   </div>
